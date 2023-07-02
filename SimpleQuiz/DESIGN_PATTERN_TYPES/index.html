@@ -1,12 +1,37 @@
 <!DOCTYPE html>
 <html lang="en-us">
-  <head>
+
+<head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | SimpleQuiz</title>
-  </head>
-  <body style="text-align: center; padding: 0; border: 0; margin: 0;">
-    <canvas id="unity-canvas" width=960 height=600 tabindex="-1" style="width: 960px; height: 600px; background: #231F20"></canvas>
+    <title>SimpleQuiz</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        #unity-container {
+            width: 100%;
+            height: 100%;
+            margin: auto;
+            background-color: #9effcf;
+        }
+        
+        canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="unity-container">
+        <canvas id="unity-canvas"></canvas>
+    </div>
     <script src="Build/SimpleQuiz.loader.js"></script>
     <script>
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -25,9 +50,9 @@
       }
 
       createUnityInstance(document.querySelector("#unity-canvas"), {
-        dataUrl: "Build/SimpleQuiz.data",
-        frameworkUrl: "Build/SimpleQuiz.framework.js",
-        codeUrl: "Build/SimpleQuiz.wasm",
+        dataUrl: "Build/SimpleQuiz.data.unityweb",
+        frameworkUrl: "Build/SimpleQuiz.framework.js.unityweb",
+        codeUrl: "Build/SimpleQuiz.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "SEUNGGEUN",
         productName: "SimpleQuiz",
@@ -36,5 +61,6 @@
         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
       });
     </script>
-  </body>
+</body>
+
 </html>
